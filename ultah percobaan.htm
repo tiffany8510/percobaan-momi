@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momi's Special Day</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a141c;
+            color: #e3d7e5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #2e2233 0%, #1a141c 100%);
+        }
+
+        section {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1, h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .italic {
+            font-style: italic;
+            font-family: 'Bodoni Moda', serif;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: #b59cb8;
+            margin-bottom: 15px;
+        }
+
+        .mini-text {
+            font-size: 0.85rem;
+            color: #a392a6;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Countdown */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 75px;
+            backdrop-filter: blur(5px);
+        }
+
+        .time-box span {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2rem;
+            display: block;
+            color: #fff;
+        }
+
+        .time-box p {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: #b59cb8;
+        }
+
+        .status-text {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            color: #ffb3d9;
+        }
+
+        /* Buttons */
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 12px 25px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        .btn:hover:not(.disabled) {
+            background: #fff;
+            color: #1a141c;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Gift Box */
+        .gift-box {
+            font-size: 6rem;
+            cursor: pointer;
+            display: inline-block;
+            margin: 40px 0;
+            transition: transform 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+
+        /* Letter Box */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: justify;
+            max-height: 350px;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #d1c5d4;
+        }
+
+        .letter-box h3 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+            text-indent: 25px;
+        }
+
+        .closing {
+            text-align: right;
+            font-style: italic;
+            margin-top: 25px;
+            font-weight: 600;
+            color: #fff;
+            text-indent: 0 !important;
+        }
+
+        /* Gallery Polaroid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .rot-left { transform: rotate(-4deg); }
+        .rot-right { transform: rotate(5deg); }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        /* Video */
+        .video-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Final Page */
+        .wishes-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            line-height: 1.7;
+            color: #cbbbc9;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .wishes-box p {
+            margin-bottom: 15px;
+        }
+
+        .wishes-box p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="sec-countdown" class="active">
+        <p class="subtitle">✦ MENGHITUNG HARI ✦</p>
+        <h1>Momi's Special Day<br><span class="italic">is Coming</span></h1>
+        <p class="mini-text">Sesuatu yang indah sedang menunggumu ✨</p>
+        
+        <div class="countdown-container">
+            <div class="time-box">
+                <span id="hari">00</span>
+                <p>HARI</p>
+            </div>
+            <div class="time-box">
+                <span id="jam">00</span>
+                <p>JAM</p>
+            </div>
+            <div class="time-box">
+                <span id="menit">00</span>
+                <p>MENIT</p>
+            </div>
+            <div class="time-box">
+                <span id="detik">00</span>
+                <p>DETIK</p>
+            </div>
+        </div>
+
+        <p class="status-text" id="status-countdown">Hari ini adalah hari spesialnya! 🎉✨</p>
+        <button id="btn-gift" class="btn">🎁 OPEN MOMI'S GIFT ✨</button>
+    </section>
+
+    <section id="sec-gift" class="">
+        <p class="subtitle">✦ SOMETHING FOR YOU ✦</p>
+        <div class="gift-box" id="gift-icon">🎁</div>
+        <p class="mini-text">Click the gift above to open it ✨</p>
+    </section>
+
+    <section id="sec-letter" class="">
+        <p class="subtitle">✦ A LOVE LETTER FOR YOU ✦</p>
+        <h1>Your Special Day</h1>
+        <p class="mini-text">Created with love, just for you</p>
+        
+        <div class="letter-box">
+            <h3>Happy Birthday, Momi ❤️</h3>
+            <div class="letter-content">
+                <p>Selamat memasuki usia kepala empat! Semoga di umur yg
+ baru ini selalu di berikan kesehatan dan kebahagiaan berlimpah setiap 
+hari. Smoga yg u harapkan bisa sgra tercapai selamat hari lahir 
+momikkkkk.</p>
+                <p class="closing">From, Tiff 🫶</p>
+            </div>
+        </div>
+
+        <button id="btn-to-memories" class="btn">OUR MEMORIES ➜</button>
+    </section>
+
+    <section id="sec-memories" class="">
+        <p class="subtitle">✦ OUR MEMORIES ✦</p>
+        <p class="mini-text">every moment captured in love</p>
+
+        <div class="gallery-grid">
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto1.jpeg" alt="Memory 1"></div>
+            <div class="polaroid rot-right"><img src="ultah%20percobaan_files/foto2.jpeg" alt="Memory 2"></div>
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto3.jpeg" alt="Memory 3"></div>
+            <div class="polaroid rot-right"><img src="ultah%20percobaan_files/foto4.jpeg" alt="Memory 4"></div>
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto5.jpeg" alt="Memory 5"></div>
+            <div class="polaroid rot-right"><img src="ultah%20percobaan_files/foto6.jpeg" alt="Memory 6"></div>
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto7.jpeg" alt="Memory 7"></div>
+            <div class="polaroid rot-right"><img src="ultah%20percobaan_files/foto8.jpeg" alt="Memory 8"></div>
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto9.jpeg" alt="Memory 9"></div>
+            <div class="polaroid rot-right"><img src="ultah%20percobaan_files/foto10.jpeg" alt="Memory 10"></div>
+            <div class="polaroid rot-left"><img src="ultah%20percobaan_files/foto11.jpeg" alt="Memory 11"></div>
+        </div>
+
+        <button id="btn-to-video" class="btn">WATCH VIDEO ➜</button>
+    </section>
+
+    <section id="sec-video" class="">
+        <p class="subtitle">✦ A MOMENT FOR YOU ✦</p>
+        <p class="mini-text">a special video</p>
+
+        <div class="video-container">
+            <video id="myVideo" controls="controls">
+                <source src="ultah%20percobaan_files/video.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video HTML5.
+            </video>
+        </div>
+
+        <button id="btn-to-wishes" class="btn">BIRTHDAY WISHES ➜</button>
+    </section>
+
+    <section id="sec-wishes" class="">
+        <p class="subtitle">✦ BIRTHDAY WISHES ✦</p>
+        <h2>Happy Birthday, Momi ❤️</h2>
+        <div class="wishes-box">
+            <p>I wish you endless happiness, good health, and blessings 
+in this new chapter of your life. May all your dreams come true, your 
+days be filled with joy, and your heart always find peace. ✨</p>
+            <p>I hope this little gift can make your special day even 
+more beautiful. Jangan lupa untuk traktiran ulangtahun momi ya di tunggu
+ hehehe.</p>
+            <p style="text-align: right; font-style: italic; margin-top: 25px; color: #ffb3d9;">From, tiff 🤍</p>
+        </div>
+
+        <button id="btn-restart" class="btn">🔄 REPLAY FROM START</button>
+    </section>
+
+    <script>
+        // Logika Waktu Otomatis Agar Bisa Dibuka Sekarang Juga
+        document.getElementById("hari").innerText = "00";
+        document.getElementById("jam").innerText = "00";
+        document.getElementById("menit").innerText = "00";
+        document.getElementById("detik").innerText = "00";
+
+        // Logika Perpindahan Halaman
+        function pindahHalaman(idHalamanSekarang, idHalamanBerikutnya) {
+            document.getElementById(idHalamanSekarang).classList.remove("active");
+            document.getElementById(idHalamanBerikutnya).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById("btn-gift").addEventListener("click", function() {
+            pindahHalaman("sec-countdown", "sec-gift");
+        });
+
+        document.getElementById("gift-icon").addEventListener("click", function() {
+            alert("Kado berhasil dibuka! 🎁💖");
+            pindahHalaman("sec-gift", "sec-letter");
+        });
+
+        document.getElementById("btn-to-memories").addEventListener("click", function() {
+            pindahHalaman("sec-letter", "sec-memories");
+        });
+
+        document.getElementById("btn-to-video").addEventListener("click", function() {
+            pindahHalaman("sec-memories", "sec-video");
+            document.getElementById("myVideo").play().catch(function(error) {
+                console.log("Autoplay dicegah oleh browser.");
+            });
+        });
+
+        document.getElementById("btn-to-wishes").addEventListener("click", function() {
+            document.getElementById("myVideo").pause();
+            pindahHalaman("sec-video", "sec-wishes");
+        });
+
+        document.getElementById("btn-restart").addEventListener("click", function() {
+            pindahHalaman("sec-wishes", "sec-countdown");
+        });
+    </script>
+
+</body></html>
